@@ -1,0 +1,30 @@
+PostgreSQL 16 live check (#2558)
+run at: 2026-12-04T14:26:48.103031+00:00Z
+server: PostgreSQL 16.9 (local instance, port 5522)
+command: DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5522/sai2558 python scripts/pg_live_check.py
+
+PostgreSQL live check
+  url = postgresql+psycopg://postgres@127.0.0.1:5522/sai2558
+  daily limit = 6, events = 12, threads = 2
+  [PASS] alembic upgrade head 建出全部表 — tables=8 missing=none
+  [PASS] 重复 event_id 被幂等去重 — first=task_created second=deduped
+  [PASS] 并发事件只放行阈值内的任务 — accepted=6 limit_reached=6
+  [PASS] 任务数等于阈值（无超发） — tasks=6
+  [PASS] 事件全部落收件箱（含被拦的） — events=12
+  [PASS] limit_reached 日志条数正确 — logs=6
+  [PASS] 配额计数只按入队递增 — auto_triggered=6
+  [PASS] 手动触发成功 — status=201 score=94
+  [PASS] 人工改等级生成 human_edit 新版本 — version=3 score=86 grade=A
+  [PASS] 回写字段只有 ai_grade/ai_score — fields={'ai_grade': 'A', 'ai_score': 86}
+  [PASS] 版本历史保留 AI 版与人工版 — versions=3
+  [PASS] 线索镜像已写回 ai_grade/ai_score — ai_grade=A ai_score=86
+  [PASS] 回写日志落库 — rows=1
+  [PASS] writeback_logs.request_id 唯一键生效 — violation=IntegrityError
+
+全部通过：PostgreSQL 16 实机建表、并发配额、幂等与确认回写均符合预期
+
+[stderr]
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
