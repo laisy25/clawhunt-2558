@@ -41,7 +41,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8080
 ## 3. 测试
 
 ```bash
-python -m pytest                    # 44 用例，SQLite 文件库，不依赖 Docker/云账号
+python -m pytest                    # 45 用例，SQLite 文件库，不依赖 Docker/云账号
 DATABASE_URL='postgresql+psycopg://postgres@127.0.0.1:5432/sai2558' \
   python scripts/pg_live_check.py   # 真 PostgreSQL 16：alembic 建表 + 并发配额 + 幂等 + 回写
 ```
@@ -75,6 +75,10 @@ DATABASE_URL='postgresql+psycopg://postgres@127.0.0.1:5432/sai2558' \
 ```
 
 - `event_id` 由 CRM 生成且全局唯一，SAI 据此幂等（`crm_events.event_id` 唯一）；
+- 字段映射版本 **v1**：事件契约字段固定为 `event_id / event_type / org_id / site_id / lead_id /
+  occurred_at / lead_snapshot / enrichment`，加字段走 v2 并在 `crm_events.payload` 里保留原文；
+- 替换点：把 `app/crm_stub.py::CrmEventPublisher` 换成真实事件总线客户端（订阅 `lead.created`、
+  `lead.enriched.accepted` 两个主题），服务层与接口无需改动；
 - `lead.created` → 新建线索初判；`lead.enriched.accepted`（企业信息补全被采纳）→ 再跑一次；
 - 未分配线索的复核人取招商主管（`SAI_DUTY_MANAGER_ID`），已分配则取线索负责人 `leads.owner_id`；
 - 事件桩代码：`app/crm_stub.py::CrmEventPublisher`。

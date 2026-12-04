@@ -226,6 +226,18 @@ def test_normalize_keeps_evidence_and_order():
     assert dims[-1]["level"] == "A"
 
 
+# ---------------------------------------------------------------- 配置
+def test_settings_default_and_env_daily_limit(monkeypatch):
+    from app.config import Settings
+
+    monkeypatch.delenv("SAI_ASSESS_DAILY_LIMIT", raising=False)
+    assert Settings.from_env().daily_auto_limit == 300, "默认上限必须是 300"
+    monkeypatch.setenv("SAI_ASSESS_DAILY_LIMIT", "50")
+    assert Settings.from_env().daily_auto_limit == 50, "必须从环境变量读取上限"
+    monkeypatch.setenv("SAI_SCORECARD_VERSION", "SAI-LEAD-V2")
+    assert Settings.from_env().scorecard_version == "SAI-LEAD-V2"
+
+
 # ---------------------------------------------------------------- 并发回归
 def test_locked_quota_refreshes_counter_after_waiting(ctx):
     """回归：等锁后必须重读计数，否则并发事件会按旧值放行 -> 任务超发。

@@ -1,22 +1,23 @@
 SAI lead assessment service (#2558) - full test run
 platform: Windows-11-10.0.26300-SP0
 python: 3.14.0
-pytest: pytest 9.2.0 UTC: 2026-12-04T14:26:31.672062+00:00Z
+command: python -m pytest (pytest.ini: -ra --tb=short)
+UTC: 2026-12-04T14:30:11.738405+00:00Z
 
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=702463256
+Using --randomly-seed=2405487760
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2558
 configfile: pytest.ini
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
-collected 44 items
+collected 45 items
 
-tests\test_service_flows.py .......................                      [ 52%]
-tests\test_ac4_writeback.py ....                                         [ 61%]
-tests\test_ac3_daily_limit.py .....                                      [ 72%]
-tests\test_ac1_event_trigger.py .....                                    [ 84%]
-tests\test_ac2_human_edit.py .......                                     [100%]
+tests\test_ac1_event_trigger.py .....                                    [ 11%]
+tests\test_ac2_human_edit.py .......                                     [ 26%]
+tests\test_ac3_daily_limit.py .....                                      [ 37%]
+tests\test_ac4_writeback.py ....                                         [ 46%]
+tests\test_service_flows.py ........................                     [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
@@ -24,4 +25,4 @@ tests\test_ac2_human_edit.py .......                                     [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 44 passed, 1 warning in 5.91s ========================
+======================== 45 passed, 1 warning in 6.41s ========================
